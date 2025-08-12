@@ -1,0 +1,278 @@
+---
+import Burger from "@/icons/Burger.astro";
+
+// Props
+interface Item {
+  id: string;
+  label: string;
+}
+interface Props {
+  items: Item[];
+  title?: string;
+  root?: string;
+}
+
+// Props for the sidebar
+const { items = [], title = "Navegación", root = "" } = Astro.props;
+---
+
+<div>
+  <!-- Sidebar -->
+  <aside
+    id="sidebar"
+    class="sidebar no-print"
+    aria-label={title}
+    aria-hidden="false"
+    data-root={root}
+    data-open="true"
+    tabindex="-1"
+  >
+    <nav>
+      <h2>{title}</h2>
+      <!-- Button for closing the sidebar -->
+      <button class="sidebar-close" aria-label="Cerrar" aria-controls="sidebar"
+        >✕
+      </button>
+      <!-- List of items -->
+      <ul>
+        {
+          items.map(({ id, label }) => (
+            <li>
+              <a href={`#${id}`} data-id={id}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Button for opening the sidebar -->
+  <button
+    class="sidebar-open"
+    aria-label="Abrir"
+    aria-controls="sidebar"
+    aria-expanded="true"
+  >
+    <Burger />
+  </button>
+
+  <!-- Overlay for closing the sidebar -->
+  <div class="sidebar-overlay" aria-hidden="true"></div>
+</div>
+
+<style>
+  :root {
+    --sidebar-w: 240px;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-w);
+    padding: 16px 12px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    z-index: 50;
+    transform: translateX(0);
+    transition:
+      transform 0.28s ease,
+      opacity 0.2s ease;
+  }
+
+  .sidebar[data-open="false"] {
+    transform: translateX(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sidebar a {
+    display: block;
+    padding: 8px 10px;
+    color: #e5e7eb;
+    border-radius: 8px;
+    text-decoration: none;
+    position: relative;
+  }
+
+  .sidebar a:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgb(40, 233, 6);
+  }
+
+  .sidebar a.active {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgb(40, 233, 6);
+  }
+
+  .sidebar-open {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    width: 50px;
+    height: 50px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 40;
+    transition: opacity 0.2s ease;
+  }
+
+  .sidebar-open:hover {
+    background: rgba(0, 0, 0, 0.75);
+  }
+
+  .sidebar-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin-top: 4px;
+    margin-right: 4px;
+    border: 0;
+    background: rgba(46, 8, 8, 0.6);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .sidebar-close:hover {
+    background: rgba(72, 26, 26, 0.75);
+  }
+
+  /* Hide the button open when sidebar is open */
+  #sidebar[data-open="true"] ~ .sidebar-open {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Overlay for all screens when sidebar is open */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 45;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  /* Show the overlay when sidebar is open */
+  #sidebar[data-open="true"] ~ .sidebar-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Responsive for small screens */
+  @media (max-width: 900px) {
+    .sidebar {
+      width: min(86vw, var(--sidebar-w));
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    // --- DOM elements the sidebar ---
+    const aside = document.getElementById("sidebar");
+    const openButton = document.querySelector(".sidebar-open");
+    const closeButton = aside.querySelector(".sidebar-close");
+    const overlay = aside.parentElement?.querySelector(".sidebar-overlay");
+
+    // If there is no sidebar, return
+    if (!aside) return;
+
+    // Function for opening and closing the sidebar
+    const setOpen = (open) => {
+      aside.dataset.open = String(open);
+      aside.setAttribute("aria-hidden", String(!open));
+      openButton?.setAttribute("aria-expanded", String(open));
+      aside.toggleAttribute("inert", !open);
+      if (open) aside.focus({ preventScroll: true });
+    };
+
+    // Initial state for sidebar opening in desktop and closing in mobile
+    const mq = window.matchMedia("(max-width: 900px)");
+    const applyInitial = () => setOpen(!mq.matches);
+    // Apply initial state
+    applyInitial();
+
+    // Events listeners for sidebar
+    mq.addEventListener?.("change", applyInitial);
+    openButton?.addEventListener("click", () => setOpen(true));
+    closeButton?.addEventListener("click", () => setOpen(false));
+    overlay?.addEventListener("click", () => setOpen(false));
+
+    // Close the sidebar on escape key
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") setOpen(false);
+    });
+
+    // Function for closing the sidebar on main click in mobile and desktop
+    const attachMainHandler = () => {
+      const content = document.querySelector("main.content");
+      if (!content) return;
+      content.addEventListener("click", () => {
+        if (mq.matches && aside.dataset.open === "true") setOpen(false);
+      });
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", attachMainHandler, {
+        once: true,
+      });
+    } else {
+      attachMainHandler();
+    }
+
+    // --- Navigation ---
+    const links = Array.from(aside.querySelectorAll("a[data-id]"));
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // Default active a first link
+    links[0].classList.add("active");
+
+    // Iterate the links and add event listeners
+    links.forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        // Get the id of the link
+        const id = a.getAttribute("data-id");
+        // Get the target element
+        const target = id ? document.getElementById(id) : null;
+        // Activate the link color on click else deactivate if already active other link
+        links.forEach((link) => {
+          link.classList.remove("active");
+          if (link.getAttribute("data-id") === id) {
+            link.classList.add("active");
+          }
+        });
+        // Scroll smoothly for the active link
+        if (!target) return;
+        target.scrollIntoView({
+          behavior: prefersReduced ? "auto" : "smooth",
+          block: "start",
+        });
+        // Update the URL hash
+        history.replaceState(null, "", `#${id}`);
+      });
+    });
+  })();
+</script>

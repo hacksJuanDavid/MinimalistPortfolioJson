@@ -1,13 +1,14 @@
 ---
-import { basics } from "@cv"
+import { basics } from "@cv";
 
+// Props
 interface Props {
-  title: string
+  title: string;
 }
-
-const { title } = Astro.props
-
-const { image, summary } = basics
+// Props from the CV
+const { image, summary } = basics;
+// Props for the layout
+const { title } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,18 +28,25 @@ const { image, summary } = basics
 
 <style is:global>
   html {
-    font-family:
-      Menlo,
-      Monaco,
-      Lucida Console,
-      "Courier New",
-      Courier,
+    font-family: Menlo, Monaco, "Lucida Console", "Courier New", Courier,
       monospace;
-    background: #fff;
-    letter-spacing: -0.025rem;
+    height: 100%;
+    margin: 0;
+    scroll-behavior: smooth;
   }
 
-  body,
+  body {
+    padding: 2px;
+    background: radial-gradient(
+        ellipse 150% 150% at 50% 50%,
+        rgba(16, 185, 129, 0.25),
+        transparent 80%
+      ),
+      #000;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+
   figure {
     margin: 0;
     padding: 0;
@@ -77,14 +85,15 @@ const { image, summary } = basics
       "Open Sans",
       "Helvetica Neue",
       sans-serif;
+    color: #fff;
   }
 
   p {
-    color: #666;
+    color: #fff;
     font-size: 0.9rem;
     line-height: 1.5;
     margin: 0;
-    text-wrap: pretty;
+    text-align: justify;
   }
 
   .print {
@@ -95,11 +104,9 @@ const { image, summary } = basics
     .no-print {
       display: none !important;
     }
-
     .print {
       display: block !important;
     }
-
     astro-dev-toolbar {
       display: none !important;
     }

@@ -3,14 +3,26 @@ import GitHub from "@/icons/GitHub.astro";
 import Section from "../Section.astro";
 import { Icon } from "astro-icon/components";
 import { projects } from "@cv";
+
+// If you might render more than one carousel on a page, make this id unique per instance
+const carouselId = "projects-carousel";
 ---
 
 <Section title="Proyectos">
-  <ul>
-    {
-      projects.map(({ url, description, skills, name, isActive, github }) => {
-        return (
-          <li>
+  <div
+    id={carouselId}
+    class="carousel"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Proyectos"
+  >
+    <!-- Carousel nav button left -->
+    <button class="nav prev" aria-label="Anterior" data-action="prev">‹</button>
+    <ul class="track" aria-live="polite">
+      {
+        // Map the projects from cv
+        projects.map(({ url, description, skills, name, isActive, github }) => (
+          <li class="slide">
             <article>
               <header>
                 <h3>
@@ -24,6 +36,7 @@ import { projects } from "@cv";
                       href={github}
                       target="_blank"
                       title={`Ver código fuente del proyecto ${name}`}
+                      rel="noopener noreferrer"
                     >
                       <GitHub />
                     </a>
@@ -34,32 +47,67 @@ import { projects } from "@cv";
               <footer>
                 {skills.map((skill) => (
                   <span>
-                    <Icon size={24} name={`${skill}`} />
+                    <Icon size={30} name={`${skill}`} />
                   </span>
                 ))}
               </footer>
             </article>
           </li>
-        );
-      })
-    }
-  </ul>
+        ))
+      }
+    </ul>
+    <!-- Carousel nav button right -->
+    <button class="nav next" aria-label="Siguiente" data-action="next">›</button
+    >
+  </div>
 </Section>
 
 <style>
-  ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-inline: -16px;
+  :root {
+    --gap: 16px;
+  }
+
+  .carousel {
+    position: relative;
+  }
+
+  /* Horizontal list */
+  .track {
+    list-style: none;
+    display: flex;
+    gap: var(--gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 0;
+    margin: 0;
+  }
+
+  .track:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Hide scrollbars where possible */
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track {
+    scrollbar-width: none;
+  }
+
+  /* Each slide/card width (responsive) */
+  .slide {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
   }
 
   article {
     border-radius: 8px;
     border: 1px solid #f2f2f2;
-    gap: 16px;
-    display: flex;
-    flex-direction: column;
+    margin: 4px 0;
     padding: 16px;
     height: 100%;
   }
@@ -70,10 +118,13 @@ import { projects } from "@cv";
 
   article h3 {
     margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
   article a {
-    color: #111;
+    color: #fff;
   }
 
   article a:hover {
@@ -81,8 +132,6 @@ import { projects } from "@cv";
   }
 
   article p {
-    font-size: 0.75rem;
-    line-height: 1.2rem;
     margin-bottom: 4px;
   }
 
@@ -94,31 +143,133 @@ import { projects } from "@cv";
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
-    font-size: 0.6rem;
-  }
-
-  footer span {
-    border-radius: 6px;
-    background: #eee;
-    color: #444;
-    font-size: 0.6rem;
-    font-weight: 500;
-    padding: 0.2rem 0.6rem;
   }
 
   .github-code-link {
     margin-left: 5px;
   }
 
-  @media (width <= 700px) {
-    ul {
-      margin-inline: 0px;
-    }
+  /* Carousel nav buttons */
+  .nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    border-radius: 9999px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 2;
+  }
 
-    article {
-      border: none;
-      box-shadow: 0 1px 1px #f2f2f2;
-      padding: 0 0 16px 0;
+  .nav:hover {
+    background: rgba(0, 0, 0, 0.75);
+  }
+
+  .nav:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .nav.prev {
+    left: 4px;
+  }
+
+  .nav.next {
+    right: 4px;
+  }
+
+  /* Media queries for slide size */
+  @media (min-width: 700px) {
+    .slide {
+      flex-basis: 48%;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .slide {
+      flex-basis: 32%;
+    }
+  }
+
+  /* Give the buttons a bit more room on small screens */
+  @media (max-width: 420px) {
+    .nav {
+      width: 32px;
+      height: 32px;
     }
   }
 </style>
+
+<script is:inline>
+  // Tiny controller for Prev/Next and keyboard support (no external deps)
+  (() => {
+    // DOM elements
+    const root = document.getElementById("projects-carousel");
+    const track = root.querySelector(".track");
+    const prev = root.querySelector('[data-action="prev"]');
+    const next = root.querySelector('[data-action="next"]');
+
+    // Bail if no root
+    if (!root) return;
+
+    // Ensure the list can receive keyboard focus
+    track.setAttribute("tabindex", "0");
+
+    // Function for getting the width of a slide
+    function slideWidth() {
+      const first = track.querySelector(".slide");
+      if (!first) return 0;
+      const rect = first.getBoundingClientRect();
+      const gap = parseFloat(getComputedStyle(track).gap || "0");
+      return rect.width + gap;
+    }
+
+    // Snap to prev/next slide
+    function snap(direction) {
+      const w = slideWidth();
+      if (!w) return;
+      track.scrollBy({
+        left: direction === "next" ? w : -w,
+        behavior: "smooth",
+      });
+    }
+
+    // Update prev/next buttons
+    function updateButtons() {
+      const maxScroll = track.scrollWidth - track.clientWidth - 1;
+      prev.disabled = track.scrollLeft <= 0;
+      next.disabled = track.scrollLeft >= maxScroll;
+    }
+
+    // Event listeners fro Prev/Next
+    prev?.addEventListener("click", () => snap("prev"));
+    next?.addEventListener("click", () => snap("next"));
+
+    // Event listeners for keyboard
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        snap("next");
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        snap("prev");
+      }
+    });
+
+    // Event listeners for scroll
+    track.addEventListener("scroll", () =>
+      requestAnimationFrame(updateButtons)
+    );
+    // Event listeners for resize
+    window.addEventListener("resize", updateButtons);
+
+    // Initial update
+    updateButtons();
+  })();
+</script>

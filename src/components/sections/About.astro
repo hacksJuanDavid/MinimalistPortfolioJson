@@ -1,12 +1,16 @@
 ---
 import Section from "../Section.astro";
-
 import { basics } from "@cv";
+
+// Props from the CV
 const { summary } = basics;
 ---
 
 <Section title="Sobre mí">
-  <p>
+  <p class="scamble-text">
     {summary}
   </p>
 </Section>
+
+<script src="/src/scripts/ScrambleText.ts"/>
+
