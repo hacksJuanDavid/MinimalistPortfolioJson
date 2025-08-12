@@ -34,12 +34,38 @@
   },
   "work": [
     {
+      "name": "Legalia",
+      "position": "Software Engineer & Intern",
+      "url": "https://legalia.alliance.cgiar.org/",
+      "startDate": "2025-03-03",
+      "endDate": "2025-08-03",
+      "summary": "Desarrolle mi practica profesional en Alliance Bioversity & CIAT en el area de Systems Integration, participe en la creacion, requisitos, desarrollo y arquitectura del sistema para el proyecto Legalia",
+      "highlights": ["Center of investigation"],
+      "technologies": [
+        "backend/Python",
+        "dataCience/Ollama",
+        "frameworks/Django",
+        "databases/Postgresql",
+        "databases/Redis",
+        "frontend/Reactjs",
+        "frontend/Tailwindcss",
+        "frontend/Daisyui",
+        "frontend/Nextjs",
+        "backend/Go",
+        "containers/Docker",
+        "cloud/Azure",
+        "authentication/Jwt",
+        "controllVersions/Git",
+        "controllVersions/Gitlab"
+      ]
+    },
+    {
       "name": "StorePcGaming",
       "position": "Full Stack Developer",
       "url": "https://store-pc-gaming-front-end.vercel.app/",
       "startDate": "2024-01-12",
       "endDate": "2024-06-12",
-      "summary": "LParticipé activamente en el desarrollo integral de aplicaciones web y móviles, asumiendo la responsabilidad tanto del Backend como del Frontend. Supervisé los ciclos completos de desarrollo, desde la concepción hasta el despliegue final, garantizando la entrega de soluciones funcionales y de alta calidad. Mi rol incluyó la supervisión de las tareas asignadas al equipo de desarrollo, la coordinación de entregas y la participación directa en la implementación de funcionalidades clave. Además, brindé retroalimentación constructiva y sugerencias técnicas para optimizar el rendimiento, la escalabilidad y la calidad del proyecto.",
+      "summary": "Participé activamente en el desarrollo integral de aplicaciones web y móviles, asumiendo la responsabilidad tanto del Backend como del Frontend. Supervisé los ciclos completos de desarrollo, desde la concepción hasta el despliegue final, garantizando la entrega de soluciones funcionales y de alta calidad. Mi rol incluyó la supervisión de las tareas asignadas al equipo de desarrollo, la coordinación de entregas y la participación directa en la implementación de funcionalidades clave. Además, brindé retroalimentación constructiva y sugerencias técnicas para optimizar el rendimiento, la escalabilidad y la calidad del proyecto.",
       "highlights": ["Started the company"],
       "technologies": [
         "frontend/Ionic",
@@ -56,7 +82,7 @@
     {
       "name": "Certiblock",
       "position": "Junior Full Stack Developer",
-      "url": "https://certiblock.co/login?redirect=%2F",
+      "url": "https://certiblock.co/",
       "startDate": "2022-09-01",
       "endDate": "2023-12-01",
       "summary": "Colaboré en la creación y desarrollo del Frontend de Certiblock, donde participé en la definición de la arquitectura y en la toma de decisiones tecnológicas, siempre con el objetivo de optimizar el rendimiento, la escalabilidad y la eficiencia del procesamiento. Mi contribución se extendió también al Backend, donde propuse y ejecuté soluciones que mejoraron la capacidad de procesamiento en entornos de alta demanda. Esto incluyó la resolución de cuellos de botella relacionados con la escalabilidad de la Blockchain y la compatibilidad de la carga de datos para su consumo efectivo por parte del Frontend. Trabajé de forma colaborativa con equipos multidisciplinarios de diferentes países, incluidos España y México, para integrar el trabajo de forma eficiente y lograr resultados tangibles para los usuarios finales. Esta colaboración internacional me permitió desarrollar habilidades de comunicación y adaptación, asegurando que los objetivos del proyecto se cumplieran dentro de los plazos establecidos y con los estándares de calidad requeridos.",
@@ -141,7 +167,7 @@
       "area": "Ingeniero de Sistemas",
       "studyType": "Educación universitaria profesional",
       "startDate": "2019-12-01",
-      "endDate": null,
+      "endDate": "2025-09-24",
       "score": "4.9",
       "courses": ["Architecture & Design of Software"]
     },
@@ -179,7 +205,7 @@
       "area": "Ingenieria de Sistemas",
       "studyType": "Educación en línea sobre tecnologías de la nube de Amazon Web Services.",
       "startDate": "2023-12-01",
-      "endDate": null,
+      "endDate": "2024-06-12",
       "score": "4.0",
       "courses": [
         "AWS Cloud Machine Learning Essentials",
@@ -230,7 +256,7 @@
         "backend/Bash",
         "backend/Cplusplus",
         "backend/Csharp",
-        "backend/Djangorest",
+        "backend/Json",
         "backend/Expressjs",
         "backend/Fastapi",
         "backend/Go",
@@ -306,7 +332,8 @@
         "dataCience/Ploty",
         "dataCience/PyTorch",
         "dataCience/ScikitLearn",
-        "dataCience/TensorFlow"
+        "dataCience/TensorFlow",
+        "dataCience/Ollama"
       ]
     }
   ],
