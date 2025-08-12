@@ -1,37 +1,35 @@
 ---
 import Section from "../Section.astro";
-
 import { education } from "@cv";
 ---
 
 <Section title="Educación">
   <ul>
     {
+      // Map the education array from cv
       education.map(
         ({ institution, startDate, endDate, area, studyType, courses }) => {
+          // Vars for date
           const startYear = new Date(startDate).getFullYear();
           const endYear =
             endDate != null ? new Date(endDate).getFullYear() : "Actual";
           const years = `${startYear} - ${endYear}`;
-
+          // Render
           return (
             <li>
               <article>
                 <header>
-                  <div>
-                    <h3>{institution}</h3>
-                  </div>
+                  <h3>{institution}</h3>
                   <time>{years}</time>
                 </header>
-
                 <footer>
                   <h5>{studyType}</h5>
                   <p>{area}</p>
                   <div>
-                    {courses.map((course) => {
+                    {courses.map((course, index) => {
                       return (
                         <li>
-                          <p>{course}</p>
+                          <p>{index + 1}. {course}</p>
                         </li>
                       );
                     })}
@@ -52,27 +50,41 @@ import { education } from "@cv";
     flex-direction: column;
     gap: 32px;
   }
-
-  article h3 {
-    font-weight: 500;
-    color: #111;
-  }
-
   header {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 4px;
+  }
+
+  header h3 {
+    font-weight: bold;
+    color: rgb(40, 233, 6);
+  }
+
+  article {
+    border-radius: 8px;
+    border: 1px solid #f2f2f2;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    height: 100%;
+  }
+
+  article h5 {
+    color: #fff;
   }
 
   time {
-    color: #555;
+    color: rgb(40, 233, 6);
     font-size: 0.85rem;
     min-width: 102px;
   }
 
+  footer div {
+    margin: 10px;
+  }
+
   footer p {
-    color: #000000;
+    color: #fff;
     font-size: 0.85rem;
   }
 
@@ -80,7 +92,7 @@ import { education } from "@cv";
     margin-top: 1rem;
   }
   footer div li p {
-    color: #555;
+    color: #fff;
     font-size: small;
   }
 

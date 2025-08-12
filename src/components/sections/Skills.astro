@@ -1,6 +1,8 @@
 ---
 import Section from "../Section.astro";
 import { Icon } from "astro-icon/components";
+
+// Props from the CV
 import { skillsAuthentication } from "@cv";
 import { skillsBackend } from "@cv";
 import { skillsCloud } from "@cv";
@@ -17,7 +19,7 @@ import { skillsWeb3 } from "@cv";
 ---
 
 <Section title="Habilidades Tecnicas">
-  <ul>
+  <ul class="skills-grid" data-stagger="120" data-once="true">
     {
       // Authentication
       skillsAuthentication.map(({ name, skills }) => (
@@ -295,82 +297,158 @@ import { skillsWeb3 } from "@cv";
 </Section>
 
 <style>
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 0.5rem;
-  }
-
-  header p {
-    color: rgb(0, 188, 47);
-  }
-
-  article {
-    border-radius: 8px;
-    border: 1px solid #f2f2f2;
+  /* Principal Grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
     gap: 16px;
-    display: flex;
-    flex-direction: column;
-    padding: 16px;
-    height: 100%;
   }
 
-  article ul {
+  /* Initial State: items not show if not in viewport */
+  .skills-grid > li {
+    list-style: none;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  /* Annimation for each item in viewport */
+  .skills-grid > li.in-view:nth-child(odd) {
+    animation: slideFromLeft 600ms ease-out both;
+    animation-delay: var(--stagger, 0ms);
+  }
+
+  .skills-grid > li.in-view:nth-child(even) {
+    animation: slideFromRight 600ms ease-out both;
+    animation-delay: var(--stagger, 0ms);
+  }
+
+  /* Keyframes */
+  @keyframes slideFromLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes slideFromRight {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Styles internal to each item */
+  .skills-grid article {
+    border-radius: 8px;
+    border: 1px solid #fff;
+    padding: 16px;
+  }
+
+  .skills-grid article ul {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-    gap: 8px; /* Ajusta el espacio entre los elementos */
-    color: #453f3f;
-    padding: 1rem;
+    gap: 8px;
+    padding: 16px 0 0;
+    margin: 0;
   }
 
-  article ul :last-child {
-    margin-bottom: 0;
-    padding: 0;
-  }
-
-  h3 {
+  .skills-grid h3 {
     font-size: 1rem;
     font-weight: 600;
     margin: 0;
   }
-
-  ul {
-    display: grid;
-    grid-template-columns: repeat(1, minmax(200px, 1fr));
-    gap: 1rem;
-    margin-inline: -16px;
+  
+  .skills-grid article ul li {
+    margin: 0;
+    list-style: none;
   }
 
-  ul li {
-    margin-bottom: 0.5rem;
-  }
-
-  .domain-bar {
-    display: flex;
-    align-items: center;
-    height: 15px;
-    background-color: #f2f2f2;
-    border-radius: 5px;
-    overflow: hidden;
-    margin-top: 0.5rem;
-    height: 20px;
-  }
-
-  .domain {
-    height: 100%;
-    width: auto;
-    background-color: rgb(0, 188, 47);
-  }
-
-  .percentage {
-    display: flex;
-    align-items: center;
-  }
-  /* Mobile Media querie*/
+  /* Mobile View */
   @media (max-width: 768px) {
-    ul {
+    .skills-grid {
       grid-template-columns: 1fr;
+    }
+    .skills-grid > li.in-view {
+      animation: fadeUp 500ms ease-out both;
+      animation-delay: var(--stagger, 0ms);
+    }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  /* Avoid animation on reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .skills-grid > li {
+      animation: none !important;
+      opacity: 1;
+      transform: none;
     }
   }
 </style>
+
+<script is:inline>
+  (() => {
+    // Const for animation 
+    const lists = document.querySelectorAll(".skills-grid");
+    // If not existe elements return
+    if (!lists.length) return;
+
+    // Intersection Observer on scroll
+    const supportsIO = "IntersectionObserver" in window;
+
+    // Animation the items in viewport
+    lists.forEach((ul) => {
+      // Get the options
+      const rootSel = (ul.dataset.root || "").trim();
+      const root = rootSel ? document.querySelector(rootSel) : null; 
+      const once = ul.dataset.once !== "false";
+      const stagger = parseInt(ul.dataset.stagger || "80", 10);
+
+      // Intersection Observer 
+      const io = supportsIO
+        ? new IntersectionObserver(
+            (entries, obs) => {
+              for (const entry of entries) {
+                const li = entry.target;
+                if (entry.isIntersecting) {
+                  li.classList.add("in-view");
+                  if (once) obs.unobserve(li);
+                } else if (!once) {
+                  li.classList.remove("in-view");
+                }
+              }
+            },
+            {
+              root,
+              threshold: 0.15,
+              // dispara un poco antes de que entre por completo:
+              rootMargin: "0px 0px -10% 0px",
+            }
+          )
+        : null;
+
+      // Animation 
+      ul.querySelectorAll(":scope > li").forEach((li, i) => {
+        li.style.setProperty("--stagger", `${i * stagger}ms`);
+        if (io) io.observe(li);
+        else li.classList.add("in-view"); 
+      });
+    });
+  })();
+</script>
