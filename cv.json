@@ -34,12 +34,12 @@
   },
   "work": [
     {
-      "name": "Legalia",
+      "name": "Legalia (Alliance Bioversity & CIAT / Univ. San Buenaventura)",
       "position": "Software Engineer & Intern",
       "url": "https://legalia.alliance.cgiar.org/",
       "startDate": "2025-03-03",
       "endDate": "2025-08-03",
-      "summary": "Desarrolle mi practica profesional en Alliance Bioversity & CIAT en el area de Systems Integration, participe en la creacion, requisitos, desarrollo y arquitectura del sistema para el proyecto Legalia",
+      "summary": "Lideré el ciclo completo de Legalia: levantamiento de requisitos, diseño de arquitectura modular y desarrollo de una app web responsiva. Diseñé la UI y la experiencia de usuario; implementé Frontend con Next.js y Backend con Python/Go; búsqueda y consulta con RAG (Qdrant + Ollama); autenticación y SSO con JWT y Microsoft Entra ID. Desarrollé un microservicio de OCR en Go con Tesseract para PDFs escaneados, con procesamiento concurrente y gestión de solicitudes por processing_id. Orquesté CI/CD con Jenkins (dev/prod), administración de servidores y despliegues; gestioné repositorios y control de versiones con Git/GitLab. Validé con MVP temprano, pruebas funcionales/integración/UAT y documentación; transferencia al equipo de Systems Integration, capacitación de usuarios y presentación institucional.",
       "highlights": ["Center of investigation"],
       "technologies": [
         "backend/Python",
@@ -47,16 +47,20 @@
         "frameworks/Django",
         "databases/Postgresql",
         "databases/Redis",
+        "databases/Qdrant",
         "frontend/Reactjs",
         "frontend/Tailwindcss",
         "frontend/Daisyui",
         "frontend/Nextjs",
         "backend/Go",
         "containers/Docker",
+        "integrations/Microsoft",
         "cloud/Azure",
         "authentication/Jwt",
         "controllVersions/Git",
-        "controllVersions/Gitlab"
+        "controllVersions/Gitlab",
+        "deployments/Jenkins",
+        "deployments/Pipelines"
       ]
     },
     {
