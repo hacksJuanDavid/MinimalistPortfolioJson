@@ -8,10 +8,11 @@ export interface CV {
   publications: Array<Publications>
   skillsAuthentication: Array<SkillsAuthentication>
   skillsBackend: Array<SkillsBackend>
+  skillsDatabases: Array<SkillsDatabases>
   skillsCloud: Array<SkillsCloud>
   skillsContainers: Array<SkillsContainers>
   skillsControllVersions: Array<SkillsControllVersions>
-  skillsDataCience: Array<SkillsDataCience>
+  skillsDataScience: Array<skillsDataScience>
   skillsFrameworks: Array<SkillsFrameworks>
   skillsFrontend: Array<SkillsFrontend>
   skillsIdes: Array<SkillsIdes>
@@ -19,6 +20,7 @@ export interface CV {
   skillsOperatingSystems: Array<SkillsOperatingSystems>
   skillsTesting: Array<SkillsTesting>
   skillsWeb3: Array<SkillsWeb3>
+  skillsDevOps: Array<SkillsDevOps>
   languages: Array<Languages>
   interests: Array<Interests>
   references: Array<References>
@@ -104,7 +106,7 @@ interface SkillsDatabases {
   skills: Array<string>
 }
 
-interface SkillsDataCience {
+interface skillsDataScience {
   name: string
   skills: Array<string>
 }
@@ -139,6 +141,11 @@ interface SkillsTesting {
 }
 
 interface SkillsWeb3 {
+  name: string
+  skills: Array<string>
+}
+
+interface SkillsDevOps {
   name: string
   skills: Array<string>
 }

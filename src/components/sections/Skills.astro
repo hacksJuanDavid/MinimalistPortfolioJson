@@ -5,10 +5,11 @@ import { Icon } from "astro-icon/components";
 // Props from the CV
 import { skillsAuthentication } from "@cv";
 import { skillsBackend } from "@cv";
+import { skillsDatabases } from "@cv";
 import { skillsCloud } from "@cv";
 import { skillsContainers } from "@cv";
 import { skillsControllVersions } from "@cv";
-import { skillsDataCience } from "@cv";
+import { skillsDataScience } from "@cv";
 import { skillsFrameworks } from "@cv";
 import { skillsFrontend } from "@cv";
 import { skillsIdes } from "@cv";
@@ -16,6 +17,7 @@ import { skillsManagerOfPackages } from "@cv";
 import { skillsOperatingSystems } from "@cv";
 import { skillsTesting } from "@cv";
 import { skillsWeb3 } from "@cv";
+import { skillsDevOps } from "@cv";
 ---
 
 <Section title="Habilidades Tecnicas">
@@ -44,6 +46,27 @@ import { skillsWeb3 } from "@cv";
     {
       // Backend
       skillsBackend.map(({ name, skills }) => (
+        <li>
+          <article>
+            <header>
+              <h3>{name}</h3>
+            </header>
+            <ul>
+              {skills.map((skill) => (
+                <li>
+                  <span>
+                    <Icon size={30} name={`${skill}`} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+    {
+      // Databases
+      skillsDatabases.map(({ name, skills }) => (
         <li>
           <article>
             <header>
@@ -127,7 +150,7 @@ import { skillsWeb3 } from "@cv";
     }
     {
       // Data Cience
-      skillsDataCience.map(({ name, skills }) => (
+      skillsDataScience.map(({ name, skills }) => (
         <li>
           <article>
             <header>
@@ -275,6 +298,27 @@ import { skillsWeb3 } from "@cv";
     {
       // Web3
       skillsWeb3.map(({ name, skills }) => (
+        <li>
+          <article>
+            <header>
+              <h3>{name}</h3>
+            </header>
+            <ul>
+              {skills.map((skill) => (
+                <li>
+                  <span>
+                    <Icon size={30} name={`${skill}`} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+    {
+      // DevOps
+      skillsDevOps.map(({ name, skills }) => (
         <li>
           <article>
             <header>

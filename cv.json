@@ -35,15 +35,16 @@
   "work": [
     {
       "name": "Legalia (Alliance Bioversity & CIAT / Univ. San Buenaventura)",
-      "position": "Software Engineer & Intern",
+      "position": "Systems Engineer & Intern",
       "url": "https://legalia.alliance.cgiar.org/",
       "startDate": "2025-03-03",
       "endDate": "2025-08-03",
-      "summary": "Lideré el ciclo completo de Legalia: levantamiento de requisitos, diseño de arquitectura modular y desarrollo de una app web responsiva. Diseñé la UI y la experiencia de usuario; implementé Frontend con Next.js y Backend con Python/Go; búsqueda y consulta con RAG (Qdrant + Ollama); autenticación y SSO con JWT y Microsoft Entra ID. Desarrollé un microservicio de OCR en Go con Tesseract para PDFs escaneados, con procesamiento concurrente y gestión de solicitudes por processing_id. Orquesté CI/CD con Jenkins (dev/prod), administración de servidores y despliegues; gestioné repositorios y control de versiones con Git/GitLab. Validé con MVP temprano, pruebas funcionales/integración/UAT y documentación; transferencia al equipo de Systems Integration, capacitación de usuarios y presentación institucional.",
+      "summary": "Lideré el ciclo completo de Legalia: levantamiento de requisitos, diseño de arquitectura modular y desarrollo de una app web responsiva. Diseñé la UI y la experiencia de usuario; implementé Frontend con Next.js y Backend con Python/Go; ademas de contar con la funcionalidad de extraer informacion de PDFs y realizar transformacion de texto a embeddings multilengual, gestión de búsqueda y consulta con RAG (Qdrant + Ollama + OpenAI); autenticación y SSO con JWT y Microsoft Entra ID. Desarrollé un microservicio de OCR en Go con Tesseract para PDFs escaneados, con procesamiento concurrente y gestión de solicitudes por processing_id. Orquesté CI/CD con Jenkins (dev/prod), administración de servidores y despliegues; gestioné repositorios y control de versiones con Git/GitLab. Validé con MVP temprano, pruebas funcionales/integración/UAT y documentación; transferencia al equipo de Systems Integration, capacitación de usuarios y presentación institucional.",
       "highlights": ["Center of investigation"],
       "technologies": [
         "backend/Python",
-        "dataCience/Ollama",
+        "dataScience/Ollama",
+        "dataScience/HuggingFace",
         "frameworks/Django",
         "databases/Postgresql",
         "databases/Redis",
@@ -59,8 +60,8 @@
         "authentication/Jwt",
         "controllVersions/Git",
         "controllVersions/Gitlab",
-        "deployments/Jenkins",
-        "deployments/Pipelines"
+        "devops/Jenkins",
+        "devops/Pipelines"
       ]
     },
     {
@@ -260,12 +261,12 @@
         "backend/Bash",
         "backend/Cplusplus",
         "backend/Csharp",
-        "backend/Json",
         "backend/Expressjs",
         "backend/Fastapi",
         "backend/Go",
         "backend/Java",
         "backend/Javascript",
+        "backend/Json",
         "backend/Nestjs",
         "backend/NetCore",
         "backend/Nodejs",
@@ -284,10 +285,10 @@
         "cloud/Aws",
         "cloud/Azure",
         "cloud/GoogleCloud",
-        "cloud/Vercel",
-        "cloud/Render",
         "cloud/Heroku",
-        "cloud/Railway"
+        "cloud/Railway",
+        "cloud/Render",
+        "cloud/Vercel"
       ]
     }
   ],
@@ -301,10 +302,10 @@
     {
       "name": "Control de versiones",
       "skills": [
+        "controllVersions/Bitbucket",
         "controllVersions/Git",
         "controllVersions/Github",
-        "controllVersions/Gitlab",
-        "controllVersions/Bitbucket"
+        "controllVersions/Gitlab"
       ]
     }
   ],
@@ -314,30 +315,32 @@
       "skills": [
         "databases/Firebase",
         "databases/Mariadb",
-        "databases/MicrosoftSQLServer",
         "databases/Mongodb",
         "databases/Mysql",
         "databases/Postgresql",
         "databases/Redis",
-        "databases/SqLite"
+        "databases/Sqlite",
+        "databases/Qdrant",
+        "databases/Supabase"
       ]
     }
   ],
-  "skillsDataCience": [
+  "skillsDataScience": [
     {
       "name": "Ciencia de datos",
       "skills": [
-        "dataCience/Jupyter",
-        "dataCience/Kaggle",
-        "dataCience/Keras",
-        "dataCience/Matplotlib",
-        "dataCience/Numpy",
-        "dataCience/Pandas",
-        "dataCience/Ploty",
-        "dataCience/PyTorch",
-        "dataCience/ScikitLearn",
-        "dataCience/TensorFlow",
-        "dataCience/Ollama"
+        "dataScience/HuggingFace",
+        "dataScience/Jupyter",
+        "dataScience/Kaggle",
+        "dataScience/Keras",
+        "dataScience/Matplotlib",
+        "dataScience/Numpy",
+        "dataScience/Pandas",
+        "dataScience/Ploty",
+        "dataScience/PyTorch",
+        "dataScience/ScikitLearn",
+        "dataScience/TensorFlow",
+        "dataScience/Ollama"
       ]
     }
   ],
@@ -428,6 +431,12 @@
       "skills": ["web3/Polygon"]
     }
   ],
+  "skillsDevOps": [
+    {
+      "name": "Integración continua y despliegue continuo (CI/CD)",
+      "skills": ["devops/Jenkins", "devops/Pipelines"]
+    }
+  ],
   "languages": [
     {
       "language": "Spanish",
@@ -452,9 +461,119 @@
   ],
   "projects": [
     {
+      "name": "Legalia",
+      "isActive": true,
+      "description": "Plataforma para gestionar conocimiento de documentos legales con IA/ML e integración con Microsoft Entra ID.",
+      "skills": [
+        "backend/Python",
+        "dataScience/Ollama",
+        "dataScience/HuggingFace",
+        "frameworks/Django",
+        "databases/Postgresql",
+        "databases/Redis",
+        "databases/Qdrant",
+        "frontend/Reactjs",
+        "frontend/Tailwindcss",
+        "frontend/Daisyui",
+        "frontend/Nextjs",
+        "backend/Go",
+        "containers/Docker",
+        "integrations/Microsoft",
+        "cloud/Azure",
+        "authentication/Jwt",
+        "controllVersions/Git",
+        "controllVersions/Gitlab",
+        "devops/Jenkins",
+        "devops/Pipelines"
+      ],
+      "url": "https://legalia.alliance.cgiar.org/",
+      "github": null
+    },
+    {
+      "name": "BaseKitAPI",
+      "isActive": false,
+      "description": "API base segura y modular con autenticación JWT, usuarios, roles y ORM, lista para escalar.",
+      "skills": [
+        "backend/Typescript",
+        "backend/Nestjs",
+        "backend/Nodejs",
+        "backend/Prisma",
+        "backend/Expressjs",
+        "backend/Json",
+        "databases/Postgresql",
+        "authentication/Jwt"
+      ],
+      "url": null,
+      "github": "https://github.com/hacksJuanDavid/BaseKitAPI"
+    },
+    {
+      "name": "BackendFruits",
+      "isActive": false,
+      "description": "API REST de frutas con Go y Gin para practicar conceptos backend.",
+      "skills": [
+        "backend/Go",
+        "backend/Json",
+        "containers/Kubernetes",
+        "databases/Postgresql",
+        "authentication/Jwt"
+      ],
+      "url": null,
+      "github": "https://github.com/hacksJuanDavid/BackendFruits"
+    },
+    {
+      "name": "StoreCardsProject",
+      "isActive": true,
+      "description": "Tienda de cartas coleccionables con catálogo, colecciones y panel de administración de contenido.",
+      "skills": [
+        "frameworks/Django",
+        "backend/Python",
+        "backend/Bash",
+        "backend/Typescript",
+        "frontend/Tailwindcss",
+        "databases/Postgresql",
+        "cloud/Render"
+      ],
+      "url": "https://storecardsproject.onrender.com/",
+      "github": "https://github.com/hacksJuanDavid/StoreCardsProject"
+    },
+    {
+      "name": " MinimalistPortfolioJson",
+      "isActive": true,
+      "description": "Portafolio minimalista en JSON para desarrolladores y profesionales de sistemas, listo para desplegar.",
+      "skills": [
+        "frontend/Astro",
+        "frontend/Tailwindcss",
+        "backend/Javascript",
+        "cloud/Vercel"
+      ],
+      "url": "https://minimalist-portfolio-json.vercel.app/",
+      "github": "https://github.com/hacksJuanDavid/MinimalistPortfolioJson"
+    },
+    {
+      "name": "CryptoBlockChain",
+      "isActive": false,
+      "description": "Demostración cliente-servidor con criptografía RSA para simular transacciones tipo blockchain.",
+      "skills": ["backend/Python"],
+      "url": null,
+      "github": "https://github.com/hacksJuanDavid/CryptoBlockChain"
+    },
+    {
+      "name": "LandingTesla",
+      "isActive": true,
+      "description": "Landing page moderna para presentar servicios de Tesla.",
+      "skills": [
+        "frontend/Astro",
+        "frontend/Tailwindcss",
+        "backend/Javascript",
+        "cloud/Vercel"
+      ],
+      "url": "https://landing-tesla-nine.vercel.app/",
+      "github": "https://github.com/hacksJuanDavid/LandingTesla"
+    },
+    {
       "name": "StorePcGaming",
       "isActive": true,
-      "description": "Tienda de computadoras para gamers con un catálogo de productos y un carrito de compras",
+      "description": "Tienda de PCs gamer con catálogo, carrito y panel de administración.",
       "skills": [
         "frontend/Ionic",
         "frontend/Css",
@@ -475,7 +594,7 @@
     {
       "name": "Certiblock",
       "isActive": true,
-      "description": "Plataforma de certificación de documentos, imágenes, QR, NFTS en la blockchain de polygon",
+      "description": "Plataforma para certificar documentos, imágenes, QR y NFTs en blockchain de Polygon.",
       "skills": [
         "backend/Typescript",
         "backend/Javascript",
@@ -496,7 +615,7 @@
     {
       "name": "CodeBuildEducation",
       "isActive": true,
-      "description": "Aplicación web para la enseñanza de programación con el propósito de aprendizaje de lenguajes de programación, con ejercicios y ejemplos de lenguajes de programación, además de contar con integración de inteligencia artificial para apoyar el aprendizaje.",
+      "description": "Plataforma educativa de programación con ejercicios para aprender Python, ejemplos y soporte con IA.",
       "skills": [
         "backend/Python",
         "backend/Typescript",
@@ -524,15 +643,15 @@
     {
       "name": "Core73",
       "isActive": true,
-      "description": "Aplicación web para la enseñanza de métodos numéricos en la ingeniería y la ciencia, con calculadoras y manual de uso, graficar funciones y ecuaciones, etc.",
+      "description": "Aplicación de métodos numéricos con calculadoras, gráficas y manual interactivo.",
       "skills": [
         "backend/Python",
         "frameworks/Streamlit",
         "frontend/Html",
         "frontend/Css",
-        "dataCience/Ploty",
-        "dataCience/Numpy",
-        "dataCience/Pandas"
+        "dataScience/Ploty",
+        "dataScience/Numpy",
+        "dataScience/Pandas"
       ],
       "url": "https://hacksjuandavid-metodos-numericos-main-sokht2.streamlit.app/",
       "github": "https://github.com/hacksJuanDavid/MetodosNumericos.git"
@@ -540,20 +659,20 @@
     {
       "name": "JugueteriaJJJ",
       "isActive": true,
-      "description": "Aplicación web para la gestión de una juguetería, con inventario, búsqueda de productos, Administración de inventarios (CRUD).",
+      "description": "Sistema para gestionar una juguetería: inventario, búsqueda y CRUD de productos.",
       "skills": [
         "backend/Python",
         "frameworks/Streamlit",
         "frontend/Html",
         "frontend/Css",
-        "dataCience/Pandas"
+        "dataScience/Pandas"
       ],
       "url": "https://hacksjuandavid-jugueteriajjj-app-0xbplf.streamlit.app/",
       "github": "https://github.com/hacksJuanDavid/JugueteriaJJJ.git"
     },
     {
       "name": "StudentsApiFastApi ",
-      "description": "Api creada para una conferencia de estudiantes de la universidad de San Buenaventura con el propósito de la enseñanza de FastApi y la creación de una Api Rest con Python",
+      "description": "API FastAPI para enseñar creación de APIs REST con Python, SQLAlchemy, Pytest y MySQL.",
       "skills": [
         "databases/Mysql",
         "backend/Python",
@@ -567,27 +686,27 @@
     {
       "name": "Mental Space",
       "isActive": true,
-      "description": "Landing page para la presentacion de servicios de psicología y psicoterapia.",
+      "description": "Landing page para presentar servicios de psicología y psicoterapia.",
       "skills": ["frontend/Astro", "frontend/Tailwindcss"],
       "url": "https://mental-space-landing.vercel.app/",
       "github": "https://github.com/hacksJuanDavid/MentalSpaceLanding"
     },
     {
       "name": "TeamsApp",
-      "description": "Proyecto TeamsApp orientado a la creación de microservicios con responsabilidades únicas, diseñados para ofrecer servicios específicos.",
+      "description": "Microservicios en .NET Core/C# con JWT, orientados a responsabilidades únicas.",
       "skills": ["backend/NetCore", "backend/Csharp", "authentication/Jwt"],
       "url": null,
       "github": "https://github.com/hacksJuanDavid/TeamsApp"
     },
     {
       "name": "ClassificationPilotsInF1",
-      "description": "Repositorio creado para colaborar en la construcción de un modelo de clasificación de pilotos de la Fórmula 1.",
+      "description": "Colaboración para clasificar pilotos de F1 usando Scikit-learn y datos de Kaggle.",
       "skills": [
-        "dataCience/Pandas",
-        "dataCience/Numpy",
-        "dataCience/Matplotlib",
-        "dataCience/ScikitLearn",
-        "dataCience/Kaggle"
+        "dataScience/Pandas",
+        "dataScience/Numpy",
+        "dataScience/Matplotlib",
+        "dataScience/ScikitLearn",
+        "dataScience/Kaggle"
       ],
       "url": null,
       "github": "https://github.com/hacksJuanDavid/ClassificationPilotsInF1"
