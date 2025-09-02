@@ -261,12 +261,12 @@
         "backend/Bash",
         "backend/Cplusplus",
         "backend/Csharp",
-        "backend/Json",
         "backend/Expressjs",
         "backend/Fastapi",
         "backend/Go",
         "backend/Java",
         "backend/Javascript",
+        "backend/Json",
         "backend/Nestjs",
         "backend/NetCore",
         "backend/Nodejs",
@@ -285,10 +285,10 @@
         "cloud/Aws",
         "cloud/Azure",
         "cloud/GoogleCloud",
-        "cloud/Vercel",
-        "cloud/Render",
         "cloud/Heroku",
-        "cloud/Railway"
+        "cloud/Railway",
+        "cloud/Render",
+        "cloud/Vercel"
       ]
     }
   ],
@@ -302,10 +302,10 @@
     {
       "name": "Control de versiones",
       "skills": [
+        "controllVersions/Bitbucket",
         "controllVersions/Git",
         "controllVersions/Github",
-        "controllVersions/Gitlab",
-        "controllVersions/Bitbucket"
+        "controllVersions/Gitlab"
       ]
     }
   ],
@@ -315,12 +315,13 @@
       "skills": [
         "databases/Firebase",
         "databases/Mariadb",
-        "databases/MicrosoftSQLServer",
         "databases/Mongodb",
         "databases/Mysql",
         "databases/Postgresql",
         "databases/Redis",
-        "databases/SqLite"
+        "databases/Sqlite",
+        "databases/Qdrant",
+        "databases/Supabase"
       ]
     }
   ],
@@ -328,6 +329,7 @@
     {
       "name": "Ciencia de datos",
       "skills": [
+        "dataScience/HuggingFace",
         "dataScience/Jupyter",
         "dataScience/Kaggle",
         "dataScience/Keras",
@@ -702,7 +704,7 @@
       "skills": [
         "dataScience/Pandas",
         "dataScience/Numpy",
-        "dataScience/Matplotlib", 
+        "dataScience/Matplotlib",
         "dataScience/ScikitLearn",
         "dataScience/Kaggle"
       ],
