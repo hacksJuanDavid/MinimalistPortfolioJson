@@ -5,6 +5,7 @@ import { Icon } from "astro-icon/components";
 // Props from the CV
 import { skillsAuthentication } from "@cv";
 import { skillsBackend } from "@cv";
+import { skillsDatabases } from "@cv";
 import { skillsCloud } from "@cv";
 import { skillsContainers } from "@cv";
 import { skillsControllVersions } from "@cv";
@@ -45,6 +46,27 @@ import { skillsDevOps } from "@cv";
     {
       // Backend
       skillsBackend.map(({ name, skills }) => (
+        <li>
+          <article>
+            <header>
+              <h3>{name}</h3>
+            </header>
+            <ul>
+              {skills.map((skill) => (
+                <li>
+                  <span>
+                    <Icon size={30} name={`${skill}`} />
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+    {
+      // Databases
+      skillsDatabases.map(({ name, skills }) => (
         <li>
           <article>
             <header>

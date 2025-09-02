@@ -8,6 +8,7 @@ export interface CV {
   publications: Array<Publications>
   skillsAuthentication: Array<SkillsAuthentication>
   skillsBackend: Array<SkillsBackend>
+  skillsDatabases: Array<SkillsDatabases>
   skillsCloud: Array<SkillsCloud>
   skillsContainers: Array<SkillsContainers>
   skillsControllVersions: Array<SkillsControllVersions>
